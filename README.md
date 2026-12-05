@@ -169,3 +169,11 @@ Los contrastes medidos están en `docs/reglas-ui.md` §2.6 y se validan en
   (limitación conocida, sin persistencia en beta).
 - Selector de carpeta destino pendiente.
 - Ver `CHANGELOG.md` para el historial.
+
+## Licencia
+
+Código bajo licencia **MIT**. Ver [`LICENSE`](LICENSE).
+
+Los binarios incluidos en el instalador conservan sus propias licencias:
+`yt-dlp` (Unlicense) y FFmpeg (GPLv3). Ver `TERCEROS.txt` dentro de la
+instalación.
