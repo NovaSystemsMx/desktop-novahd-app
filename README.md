@@ -1,4 +1,4 @@
-# Nova Hub Downloader - v0.9.1 (Windows + Flutter)
+# Nova Hub Downloader - v0.9.2 (Windows + Flutter)
 
 Downloader de escritorio para Windows. Módulo actual: **Spotify**
 (búsqueda y metadatos vía YouTube Music, réplica del pipeline Python
@@ -101,22 +101,23 @@ tool/
   tag_check.dart   # verifica etiquetado ID3 en un MP3 real
   emoji_check.dart # verifica safeFileName (ilegales y emojis)
   engine_check.dart # verifica motor yt-dlp reutilizable
+test/
+  contrast_contract_test.dart # contrato de contraste y escala tipográfica
 docs/
-  reglas-ui.md                    # contrato visual 40/14/64
-  auditoria-consistencia-vistas.md # pendientes y excepciones de UI
+  reglas-ui.md                    # contrato visual 40/14/64 + excepciones (§11)
   auditoria-beta.md               # auditoría pre-beta (producto)
 windows/runner/   # título nativo "Nova Hub Downloader"
 ```
 
 ## Sistema visual
 
-Paleta One Dark Pro en 18 colores (`lib/theme/one_dark_pro.dart`):
+Paleta One Dark Pro en 19 colores (`lib/theme/one_dark_pro.dart`):
 fondos/grises (`background`, `sidebar`, `darker`, `border`, `card`,
 `cardHover`, `fg`, `fgDim`), blanco, azul/verde/rojo/amarillo de estado,
 `fgMid` `#9AA0AB` para secundarios, variantes AA `greenText` /
-`blueText` / `redText` para texto en color y un único botón primario
-`#7FA3CC` con texto `darker` (6.38:1), compartido por todas las acciones.
-Sin colores por plataforma.
+`blueText` / `redText` / `yellowText` para texto en color y un único botón
+primario `#7FA3CC` con texto `darker` (6.38:1), compartido por todas las
+acciones. Sin colores por plataforma.
 
 Escala tipográfica única (`AppText`, 9 estilos, familia Segoe UI):
 
@@ -134,14 +135,13 @@ Controles a 40, headers de card a 40, filas/tiles a 64, top bar 48,
 status bar 32 (solo Spotify) y sidebar 256. Cola de 320/360; layout
 responsive con apilado bajo 820px de contenido y reparto 1:1.
 
-Accesibilidad (desktop): foco por teclado, `Semantics` con live
-regions en errores y progreso, iconos decorativos excluidos del árbol,
-tooltips en botones icon-only. Errores de búsqueda y guardado con botón
-Reintentar, foco automático y mensaje inline persistente. Hover animado
-(160 ms) en filas, ítems del sidebar y botones. Quedan por verificar con
-captura el foco por teclado y el estado pressed; el detalle y las
-mediciones de contraste sobre `cardHover` están en
-`docs/auditoria-consistencia-vistas.md`.
+Accesibilidad (desktop): foco por teclado con anillo de 2 px y relleno,
+`Semantics` con live regions en errores y progreso, iconos decorativos
+excluidos del árbol y tooltips en botones icon-only. Errores de búsqueda y
+guardado con botón Reintentar, foco automático y mensaje inline
+persistente. Hover animado (160 ms) en filas, ítems del sidebar y botones.
+Los contrastes medidos están en `docs/reglas-ui.md` §2.6 y se validan en
+`test/contrast_contract_test.dart`.
 
 ## Notas
 

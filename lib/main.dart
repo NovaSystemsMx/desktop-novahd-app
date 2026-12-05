@@ -46,7 +46,7 @@ Future<void> main() async {
 /// es 820, así que la cola nunca se apila en uso normal. La holgura de
 /// ~13 px cubre el marco de Windows (medido: 18 px físicos a 125%) y el
 /// redondeo de escalas fraccionarias. El alto 640 deja ~602 de cliente, por
-/// encima del mínimo ya validado con el footer fijo de la cola (E9).
+/// encima del mínimo ya validado con el footer fijo de la cola (E3).
 const Size _minWindow = Size(1152, 640);
 
 Future<WindowOptions> _windowOptions() async {

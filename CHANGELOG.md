@@ -1,5 +1,28 @@
 # CHANGELOG - Nova Hub Downloader
 
+## v0.9.2 — Contraste, escala tipográfica y contrato visual
+
+- El thumb del scrollbar usa `fgDim` en vez de `cardHover`: ahora se distingue
+  del fondo (3.14–4.45:1) y cumple el mínimo de 3:1 de P2.
+- Test de contrato (`test/contrast_contract_test.dart`): valida 4.5:1 para
+  texto y 3:1 para límites e iconos leyendo los valores reales del tema.
+- Alta aprobada de `yellowText` (`#E5C07B`, ADR 22), con 6.83–9.68:1 en
+  todos los fondos. Lo usan el warning de la consola y el icono "En cola",
+  antes con el amarillo base; queda cerrada la excepción E7.
+- `TextTheme.titleMedium` pasa de 16 a 14/w600 para respetar la escala
+  20/14/12 (N1). El test de contrato ya falla si cualquier estilo del tema
+  sale de esa escala.
+- Los spinners de búsqueda y verificación comparten el token
+  `UiTokens.sizeIndicatorStroke` (2 px) y heredan el `blueText` de
+  `progressIndicatorTheme`; el de Spotify ya no fija su propio color (N2).
+- El label `CONFIGURACIÓN` de Ajustes usa `UiTokens.paddingSectionLabel`
+  (16/8) en vez de padding a mano; el bloque gana el aire inferior previsto
+  por el contrato (N5).
+- El banner de error de Ajustes recibe el foco al aparecer y muestra el
+  anillo de 2 px, con el mismo comportamiento que el de Spotify (N6).
+- `Buscar` ya no lleva un tooltip que repetía su label: el atajo `Enter`
+  se anuncia en la semántica del botón (N7).
+
 ## v0.9.1 — Copy, mínimo de ventana y hovers
 
 - Copy de Ajustes más corto y directo: `Abrir YouTube` y `Guardar` (antes
@@ -7,14 +30,14 @@
   botón caben sin truncarse ni encogerse.
 - La acción de la tabla mantiene una caja fija de 128 × 40: el aviso
   `En cola` mide igual que el botón `Descargar` y encolar una pista ya no
-  mueve la fila (E8).
+  mueve la fila (E2).
 - La ruta de descargas se muestra también con la cola vacía (divider +
   ruta con ellipsis y tooltip), para dar contexto del destino antes de
-  descargar (E9). El vacío de la cola lleva scroll de seguridad a alto
+  descargar (E3). El vacío de la cola lleva scroll de seguridad a alto
   mínimo.
 - Mínimo de ventana plano de 1152 × 640 lógicos (antes dependía de la
   escala): la cola ya no se apila en uso normal y la vista no cambia de
-  forma al redimensionar (E10).
+  forma al redimensionar (E4).
 - Vuelven los hovers esenciales, sutiles y animados a 160 ms con
   `Curves.easeOut`, sin parpadeo: la fila de resultados parte de `sidebar`
   (no transparente) y funde a `card`; el ítem del sidebar funde a

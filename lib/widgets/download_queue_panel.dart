@@ -114,7 +114,7 @@ class DownloadQueuePanel extends StatelessWidget {
                 ),
                 if (q.isEmpty)
                   Expanded(
-                    // E9: con el footer fijo, a 1100×630 el vacío se queda
+                    // E3: con el footer fijo, a 1100×630 el vacío se queda
                     // corto; sin inset vertical y con scroll de seguridad
                     // nunca desborda (holgado se ve igual: va centrado).
                     child: LayoutBuilder(
@@ -164,7 +164,7 @@ class DownloadQueuePanel extends StatelessWidget {
                           _QueueTile(key: ValueKey(q[i].id), task: q[i]),
                     ),
                   ),
-                // Excepción E9: la ruta de destino se muestra también con
+                // Excepción E3: la ruta de destino se muestra también con
                 // la cola vacía (contexto útil antes de descargar).
                 const Divider(height: UiTokens.borderWidth),
                 Padding(
@@ -204,7 +204,7 @@ class _QueueTile extends StatelessWidget {
     final Widget statusGlyph;
     switch (task.status) {
       case DownloadStatus.queued:
-        statusColor = OneDarkPro.yellow;
+        statusColor = OneDarkPro.yellowText;
         statusGlyph = Icon(
           Icons.schedule_rounded,
           color: statusColor,
