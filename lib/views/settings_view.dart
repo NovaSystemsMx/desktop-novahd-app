@@ -21,6 +21,7 @@ class SettingsView extends StatefulWidget {
 class _SettingsViewState extends State<SettingsView> {
   final _cookiesCtrl = TextEditingController();
   final _scroll = ScrollController();
+  final _saveErrorFocus = FocusNode();
   int _seen = 0;
   bool _checking = false;
   String? _checkResult;
@@ -42,6 +43,7 @@ class _SettingsViewState extends State<SettingsView> {
   void dispose() {
     _cookiesCtrl.dispose();
     _scroll.dispose();
+    _saveErrorFocus.dispose();
     super.dispose();
   }
 
@@ -131,6 +133,10 @@ class _SettingsViewState extends State<SettingsView> {
       if (!mounted) return;
       final msg = e.toString().replaceFirst('Exception: ', '');
       setState(() => _saveError = msg);
+      // Lleva el foco al error para que el teclado/lector lo encuentren.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _saveErrorFocus.requestFocus();
+      });
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -327,53 +333,73 @@ class _SettingsViewState extends State<SettingsView> {
                     ),
                     const SizedBox(height: UiTokens.spaceInline),
                     if (_saveError != null)
-                      Semantics(
-                        container: true,
-                        liveRegion: true,
-                        label: 'Error al guardar cookies: $_saveError',
-                        child: Container(
-                          margin: const EdgeInsets.only(
-                            bottom: UiTokens.spaceInline,
-                          ),
-                          padding: const EdgeInsets.all(UiTokens.spaceItemH),
-                          decoration: BoxDecoration(
-                            color: OneDarkPro.red.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(
-                              UiTokens.radiusControl,
-                            ),
-                            border: Border.all(
-                              color: OneDarkPro.red.withValues(alpha: 0.4),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              const ExcludeSemantics(
-                                child: Icon(
-                                  Icons.error_outline_rounded,
-                                  color: OneDarkPro.redText,
-                                  size: UiTokens.iconInline,
+                      Focus(
+                        focusNode: _saveErrorFocus,
+                        child: Builder(
+                          builder: (context) {
+                            final hasFocus = Focus.of(context).hasFocus;
+                            return Semantics(
+                              container: true,
+                              liveRegion: true,
+                              label: 'Error al guardar cookies: $_saveError',
+                              child: Container(
+                                margin: const EdgeInsets.only(
+                                  bottom: UiTokens.spaceInline,
                                 ),
-                              ),
-                              const SizedBox(width: UiTokens.spaceInline),
-                              Expanded(
-                                child: Text(
-                                  _saveError!,
-                                  style: AppText.secondary.copyWith(
-                                    color: OneDarkPro.redText,
+                                padding: const EdgeInsets.all(
+                                  UiTokens.spaceItemH,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: OneDarkPro.red.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(
+                                    UiTokens.radiusControl,
+                                  ),
+                                  border: Border.all(
+                                    color: hasFocus
+                                        ? OneDarkPro.blueText
+                                        : OneDarkPro.red.withValues(alpha: 0.4),
+                                    width: hasFocus
+                                        ? UiTokens.borderFocus
+                                        : UiTokens.borderWidth,
                                   ),
                                 ),
-                              ),
-                              const SizedBox(width: UiTokens.spaceInline),
-                              TextButton.icon(
-                                onPressed: _saving ? null : _saveCookies,
-                                icon: const Icon(
-                                  Icons.refresh_rounded,
-                                  size: UiTokens.iconButton,
+                                child: Row(
+                                  children: [
+                                    const ExcludeSemantics(
+                                      child: Icon(
+                                        Icons.error_outline_rounded,
+                                        color: OneDarkPro.redText,
+                                        size: UiTokens.iconInline,
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      width: UiTokens.spaceInline,
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        _saveError!,
+                                        style: AppText.secondary.copyWith(
+                                          color: OneDarkPro.redText,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      width: UiTokens.spaceInline,
+                                    ),
+                                    TextButton.icon(
+                                      onPressed:
+                                          _saving ? null : _saveCookies,
+                                      icon: const Icon(
+                                        Icons.refresh_rounded,
+                                        size: UiTokens.iconButton,
+                                      ),
+                                      label: const Text('Reintentar'),
+                                    ),
+                                  ],
                                 ),
-                                label: const Text('Reintentar'),
                               ),
-                            ],
-                          ),
+                            );
+                          },
                         ),
                       ),
                     Wrap(
@@ -428,7 +454,9 @@ class _SettingsViewState extends State<SettingsView> {
                           const SizedBox(
                             width: UiTokens.iconButton,
                             height: UiTokens.iconButton,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: CircularProgressIndicator(
+                              strokeWidth: UiTokens.sizeIndicatorStroke,
+                            ),
                           ),
                         if (_checkResult != null)
                           Text(
@@ -506,9 +534,8 @@ class _SettingsViewState extends State<SettingsView> {
                         final e = log.entries[i];
                         final color = switch (e.level) {
                           LogLevel.error => OneDarkPro.redText,
-                          // Excepción documentada: no hay `yellowText` en la
-                          // paleta cerrada; el contraste de `yellow` pasa AA.
-                          LogLevel.warning => OneDarkPro.yellow,
+                          // Acento amarillo de texto (ADR 22), no el tono base.
+                          LogLevel.warning => OneDarkPro.yellowText,
                           LogLevel.info => OneDarkPro.fgMid,
                         };
                         return Padding(
@@ -527,9 +554,8 @@ class _SettingsViewState extends State<SettingsView> {
               ),
             ],
           ),
-          const SizedBox(height: UiTokens.spaceBlock),
           const Padding(
-            padding: EdgeInsets.only(left: UiTokens.spaceCard),
+            padding: UiTokens.paddingSectionLabel,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

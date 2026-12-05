@@ -1,6 +1,6 @@
-# Nova Hub Downloader - v0.9.1 (Windows + Flutter)
+# NovaHub - v0.9.2 (Windows + Flutter)
 
-Downloader de escritorio para Windows. Módulo actual: **Spotify**
+Descargador de escritorio para Windows. Módulo actual: **Spotify**
 (búsqueda y metadatos vía YouTube Music, réplica del pipeline Python
 `NovaHub-Downloader`).
 
@@ -50,14 +50,31 @@ Downloader de escritorio para Windows. Módulo actual: **Spotify**
    por ruta absoluta (PATH, paquetes winget, rutas comunes) sin depender
    del PATH heredado por el proceso.
 
+## Instalación
+
+Descarga `NovaHub-Setup-v0.9.2.exe` desde
+[Releases](https://github.com/NovaSystemsMx/desktop-novahd-app/releases)
+y ejecútalo. La instalación es por usuario (sin administrador) en
+`%LOCALAPPDATA%\Programs\NovaHub`, con accesos directos en
+Inicio y escritorio. Incluye `yt-dlp` y `ffmpeg`, así que no hace falta
+instalar nada más.
+
+El instalador no está firmado: Windows puede mostrar SmartScreen. Usa
+«Más información» → «Ejecutar de todas formas».
+
 ## Requisitos
+
+Para usar el instalador: Windows 10/11 x64 y conexión a internet.
+
+Para compilar desde el código:
 
 - Flutter stable + Visual Studio Build Tools 2022 con workload
   `Desktop development with C++` (MSVC v142, CMake, Windows 10 SDK).
 - Developer Mode de Windows activado (lo exigen los plugins nativos
   al compilar: `cached_network_image`, `path_provider`, etc.).
-- `winget install yt-dlp.yt-dlp` y `winget install Gyan.FFmpeg`
-  (Node.js existente se usa solo para retos JS de yt-dlp).
+- Para desarrollo sin instalador: `winget install yt-dlp.yt-dlp` y
+  `winget install Gyan.FFmpeg` (Node.js existente se usa solo para retos
+  JS de yt-dlp). El instalador ya los incluye.
 
 ## Ejecutar / compilar
 
@@ -66,6 +83,7 @@ cd desktop_novadh_app
 flutter pub get
 flutter run -d windows      # debug con hot-reload
 flutter build windows --debug   # exe en build\windows\x64\runner\Debug\
+flutter build windows --release # exe en build\windows\x64\runner\Release\
 ```
 
 ## Estructura
@@ -101,22 +119,25 @@ tool/
   tag_check.dart   # verifica etiquetado ID3 en un MP3 real
   emoji_check.dart # verifica safeFileName (ilegales y emojis)
   engine_check.dart # verifica motor yt-dlp reutilizable
+  installer/
+    NovaHub.iss # instalador de Windows (Inno Setup 6)
+    build.ps1             # prepara yt-dlp/ffmpeg y compila dist\
+test/
+  contrast_contract_test.dart # contrato de contraste y escala tipográfica
 docs/
-  reglas-ui.md                    # contrato visual 40/14/64
-  auditoria-consistencia-vistas.md # pendientes y excepciones de UI
-  auditoria-beta.md               # auditoría pre-beta (producto)
-windows/runner/   # título nativo "Nova Hub Downloader"
+  reglas-ui.md                    # contrato visual 40/14/64 + excepciones (§11)
+windows/runner/   # título nativo "NovaHub"
 ```
 
 ## Sistema visual
 
-Paleta One Dark Pro en 18 colores (`lib/theme/one_dark_pro.dart`):
+Paleta One Dark Pro en 19 colores (`lib/theme/one_dark_pro.dart`):
 fondos/grises (`background`, `sidebar`, `darker`, `border`, `card`,
 `cardHover`, `fg`, `fgDim`), blanco, azul/verde/rojo/amarillo de estado,
 `fgMid` `#9AA0AB` para secundarios, variantes AA `greenText` /
-`blueText` / `redText` para texto en color y un único botón primario
-`#7FA3CC` con texto `darker` (6.38:1), compartido por todas las acciones.
-Sin colores por plataforma.
+`blueText` / `redText` / `yellowText` para texto en color y un único botón
+primario `#7FA3CC` con texto `darker` (6.38:1), compartido por todas las
+acciones. Sin colores por plataforma.
 
 Escala tipográfica única (`AppText`, 9 estilos, familia Segoe UI):
 
@@ -134,14 +155,13 @@ Controles a 40, headers de card a 40, filas/tiles a 64, top bar 48,
 status bar 32 (solo Spotify) y sidebar 256. Cola de 320/360; layout
 responsive con apilado bajo 820px de contenido y reparto 1:1.
 
-Accesibilidad (desktop): foco por teclado, `Semantics` con live
-regions en errores y progreso, iconos decorativos excluidos del árbol,
-tooltips en botones icon-only. Errores de búsqueda y guardado con botón
-Reintentar, foco automático y mensaje inline persistente. Hover animado
-(160 ms) en filas, ítems del sidebar y botones. Quedan por verificar con
-captura el foco por teclado y el estado pressed; el detalle y las
-mediciones de contraste sobre `cardHover` están en
-`docs/auditoria-consistencia-vistas.md`.
+Accesibilidad (desktop): foco por teclado con anillo de 2 px y relleno,
+`Semantics` con live regions en errores y progreso, iconos decorativos
+excluidos del árbol y tooltips en botones icon-only. Errores de búsqueda y
+guardado con botón Reintentar, foco automático y mensaje inline
+persistente. Hover animado (160 ms) en filas, ítems del sidebar y botones.
+Los contrastes medidos están en `docs/reglas-ui.md` §2.6 y se validan en
+`test/contrast_contract_test.dart`.
 
 ## Notas
 

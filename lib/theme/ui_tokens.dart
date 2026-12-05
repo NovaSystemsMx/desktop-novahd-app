@@ -121,6 +121,10 @@ abstract final class UiTokens {
   /// Grosor de la barra de progreso de la cola.
   static const double sizeProgress = 3;
 
+  /// Grosor del trazo de los indicadores circulares (búsqueda y
+  /// verificación de cookies).
+  static const double sizeIndicatorStroke = 2;
+
   /// Alto del bloque de consola de Ajustes.
   static const double sizeConsole = 220;
 

@@ -1,4 +1,4 @@
-# AGENTS.md — Nova Hub Downloader
+# AGENTS.md — NovaHub
 
 App Flutter de escritorio (Windows). Un producto, dos vistas: **Spotify** y **Ajustes**.
 El contrato visual completo está en `docs/reglas-ui.md`; esto es el resumen ejecutable.
@@ -6,9 +6,9 @@ Estándar vigente: **40/14/64** (M3 40 · Carbon md 40 · Fluent large 40). Ver 
 
 ## Lectura obligatoria antes de tocar UI
 
-1. `docs/reglas-ui.md` — tokens, recetas, prohibiciones y definición de terminado.
-2. `docs/auditoria-consistencia-vistas.md` — deuda abierta con IDs (A1, B2, G1…).
-3. La vista hermana: si cambias Spotify, abre Ajustes; y viceversa.
+1. `docs/reglas-ui.md` — contrato visual: tokens, recetas, prohibiciones,
+   definición de terminado y excepciones aceptadas (§11, E1–E5).
+2. La vista hermana: si cambias Spotify, abre Ajustes; y viceversa.
 
 ## Reglas duras
 
@@ -44,10 +44,11 @@ Estándar vigente: **40/14/64** (M3 40 · Carbon md 40 · Fluent large 40). Ver 
 8. **Un solo estado activo en el sidebar** (fondo `card` + borde `blue` 45%
    + `Semantics(selected: true)`). Ajustes también lo tiene. Sin puntos
    indicadores duplicados.
-9. **Acento de texto = `blueText` / `redText` / `greenText`.** Los tonos
+9. **Acento de texto = `blueText` / `redText` / `greenText` / `yellowText`.** Los tonos
    base (`blue`, `red`, `green`, `yellow`) solo para fondos, bordes e
-   iconos decorativos. Excepción E7: el warning de consola usa `yellow`
-   como texto (no hay `yellowText`; contraste ~5.1:1) y está documentada.
+   iconos decorativos. `yellowText` (`#E5C07B`, ADR 22) es el acento
+   amarillo aprobado para texto; E7 quedó cerrada al migrar la consola y
+   el icono "En cola".
 10. **Nada de defaults de M3 en oscuro.** Tooltip, TextButton, IconButton,
     Dialog, SnackBar, Scrollbar, inputs y botones se fijan en el tema. Si un
     widget nuevo trae un default, se pinnea antes de usarlo.
@@ -71,8 +72,21 @@ Estándar vigente: **40/14/64** (M3 40 · Carbon md 40 · Fluent large 40). Ver 
 - Paridad revisada contra la otra vista: header, fila de control, cards,
   botones, vacío, sidebar, status bar.
 - Cero literales nuevos (grep de la sección 6 del contrato).
-- `CHANGELOG.md` si el cambio es visible al usuario.
+- `CHANGELOG.md` con la versión cortada y todas las cadenas de versión
+  sincronizadas si el cambio es visible al usuario.
 - Informe de desviaciones: qué no se pudo igualar y por qué.
+
+## Versionado y CHANGELOG
+
+- Un commit con cambios visibles al usuario no deja `## Sin publicar`:
+  corta la versión en `CHANGELOG.md` (`## vX.Y.Z — Título`) en ese mismo
+  commit. Un commit solo de docs o tests no corta versión.
+- La versión se sincroniza en todos los sitios: `pubspec.yaml`
+  (`X.Y.Z+N`, sube `N`), `README.md`, `lib/app.dart`,
+  `lib/widgets/sidebar.dart` y la cabecera de `docs/reglas-ui.md`.
+- Antes de commitear, `git grep` de la versión anterior: no debe quedar
+  ninguna cadena desactualizada (salvo las entradas históricas del
+  `CHANGELOG` y de `AGENTS.md`).
 
 ## Mapa
 
@@ -92,20 +106,26 @@ Estándar vigente: **40/14/64** (M3 40 · Carbon md 40 · Fluent large 40). Ver 
 
 - Fase 3 hecha: las dos vistas usan `UiTokens`/`AppText` y el estándar
   40/14/64. Fase 4 (widgets compartidos `ViewHeader`, `CardShell`,
-  `PrimaryButton`, `EmptyState`) y fase 5 (test de contrato) pendientes.
+  `PrimaryButton`, `EmptyState`) pendiente. Fase 5 parcial:
+  `test/contrast_contract_test.dart` cubre contraste y escala tipográfica;
+  falta el chequeo de literales y métricas.
+- v0.9.2: cierre de la auditoría visual (P2, N1, N2, N5, N6, N7),
+  `yellowText` (ADR 22) y test de contrato de contraste y escala. Las
+  excepciones aceptadas (E1–E5) viven en `reglas-ui.md` §11.
 - v0.9: tile de cola corregido (borde en `foregroundDecoration`;
   64 de caja con 40 útiles), insignia de completado vectorial, status bar
   solo en Spotify y descarga con cookies arreglada (`--cookies` + cabecera
   Netscape + filas `#HttpOnly_`).
-- v0.9.1: copy corto en Ajustes, acción de tabla de caja fija (E8), ruta
-  destino siempre visible en la cola (E9), mínimo de ventana plano
-  1152×640 (E10) y hover animado a 160 ms en filas, sidebar y botones.
+- v0.9.1: copy corto en Ajustes, acción de tabla de caja fija (E2), ruta
+  destino siempre visible en la cola (E3), mínimo de ventana plano
+  1152×640 (E4) y hover animado a 160 ms en filas, sidebar y botones.
   P1 cerrado: foco por teclado con borde de 2 px + relleno de foco y
-  pressed explícito en botones e ítem del sidebar; E11 documenta que el
+  pressed explícito en botones e ítem del sidebar; E5 documenta que el
   hover opaco tapa el anillo en outlined/text/icono y su arreglo queda
   para Fase 4. El primario de marca se retiró: `Abrir YouTube` usa el
   azul del tema con texto `darker`, igual que los demás; no queda regla
   de rojo de marca. P2 documenta los contrastes medidos sobre `cardHover`.
-- La consola conserva `yellow` como texto por la excepción E7; no añadir
-  más usos.
+- La consola y el icono "En cola" usan `yellowText` (`#E5C07B`, ADR 22);
+  E7 quedó cerrada. El tono base `yellow` sigue solo para fondos, bordes
+  e iconos decorativos/indicadores.
 - No hacer `git add` / `git commit` sin pedido explícito.

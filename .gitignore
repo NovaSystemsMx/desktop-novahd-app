@@ -58,6 +58,11 @@ cookies.txt
 key.properties
 local.properties
 
+# Instalador de Windows
+/dist/
+/tool/installer/bin/
+/tool/installer/licenses/
+
 # Flutter Windows generated files
 windows/flutter/generated_plugin_registrant.cc
 windows/flutter/generated_plugin_registrant.h

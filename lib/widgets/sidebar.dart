@@ -146,7 +146,7 @@ class Sidebar extends StatelessWidget {
                 ),
                 const SizedBox(height: UiTokens.spaceInline),
                 const Text(
-                  'Nova Hub v0.9.1',
+                  'NovaHub v0.9.2',
                   textAlign: TextAlign.center,
                   style: AppText.caption,
                 ),

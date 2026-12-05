@@ -183,7 +183,7 @@ class ResultsTable extends StatelessWidget {
               SizedBox(
                 width: UiTokens.colAction,
                 height: UiTokens.sizeControl,
-                // Excepción E8: el aviso ocupa la misma caja que el botón
+                // Excepción E2: el aviso ocupa la misma caja que el botón
                 // (128×40) para que encolar no mueva el layout de la fila.
                 child: queued
                     ? Container(

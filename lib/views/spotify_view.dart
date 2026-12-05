@@ -129,28 +129,29 @@ class _SpotifyViewState extends State<SpotifyView> {
               const SizedBox(width: UiTokens.spaceControlGap),
               SizedBox(
                 height: UiTokens.sizeButton,
-                child: Tooltip(
-                  message: 'Buscar (Enter)',
-                  child: ElevatedButton.icon(
-                    onPressed: _searching ? null : _search,
-                    icon: _searching
-                        ? Semantics(
-                            liveRegion: true,
-                            label: 'Buscando',
-                            child: const SizedBox(
-                              width: UiTokens.iconButton,
-                              height: UiTokens.iconButton,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: OneDarkPro.blueText,
-                              ),
+                child: ElevatedButton.icon(
+                  onPressed: _searching ? null : _search,
+                  icon: _searching
+                      ? Semantics(
+                          liveRegion: true,
+                          label: 'Buscando',
+                          child: const SizedBox(
+                            width: UiTokens.iconButton,
+                            height: UiTokens.iconButton,
+                            child: CircularProgressIndicator(
+                              strokeWidth: UiTokens.sizeIndicatorStroke,
                             ),
-                          )
-                        : const Icon(
-                            Icons.search_rounded,
-                            size: UiTokens.iconButton,
                           ),
-                    label: const Text('Buscar'),
+                        )
+                      : const Icon(
+                          Icons.search_rounded,
+                          size: UiTokens.iconButton,
+                        ),
+                  // El atajo va en la semántica, no en un tooltip que repite
+                  // el label visible (N7).
+                  label: Semantics(
+                    label: 'Buscar, pulsa Enter',
+                    child: const ExcludeSemantics(child: Text('Buscar')),
                   ),
                 ),
               ),

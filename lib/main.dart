@@ -46,7 +46,7 @@ Future<void> main() async {
 /// es 820, así que la cola nunca se apila en uso normal. La holgura de
 /// ~13 px cubre el marco de Windows (medido: 18 px físicos a 125%) y el
 /// redondeo de escalas fraccionarias. El alto 640 deja ~602 de cliente, por
-/// encima del mínimo ya validado con el footer fijo de la cola (E9).
+/// encima del mínimo ya validado con el footer fijo de la cola (E3).
 const Size _minWindow = Size(1152, 640);
 
 Future<WindowOptions> _windowOptions() async {
@@ -54,7 +54,7 @@ Future<WindowOptions> _windowOptions() async {
     size: Size(1200, 660),
     minimumSize: _minWindow,
     center: true,
-    title: 'Nova Hub Downloader',
+    title: 'NovaHub',
   );
   try {
     final display = await screenRetriever.getPrimaryDisplay();
@@ -79,7 +79,7 @@ Future<WindowOptions> _windowOptions() async {
       ),
       minimumSize: _minWindow,
       center: true,
-      title: 'Nova Hub Downloader',
+      title: 'NovaHub',
     );
   } catch (_) {
     return fallback;

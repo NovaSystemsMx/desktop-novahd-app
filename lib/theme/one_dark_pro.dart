@@ -32,6 +32,9 @@ abstract class OneDarkPro {
   static const greenText = Color(0xFF9AD08A);
   static const blueText = Color(0xFF8AB4F8);
   static const redText = Color(0xFFE0989D);
+  /// Alta aprobada (ADR 22): 8.10:1 sobre `background`, 8.91 `sidebar`,
+  /// 9.68 `darker`, 7.54 `card` y 6.83 `cardHover`.
+  static const yellowText = Color(0xFFE5C07B);
 
   /// Fondo de botón primario: mismo matiz que `blue`, aclarado para
   /// que el texto `darker` alcance 6.4:1 (el `blue` base daba 4.0:1).
@@ -144,10 +147,12 @@ ThemeData buildNovadhTheme() {
         fontWeight: FontWeight.w700,
         fontFamily: 'Segoe UI',
       ),
+      // Alineado a la escala 20/14/12 (N1): no existe el 16. Se conserva
+      // el nivel porque widgets M3 como CircleAvatar lo heredan con `!`.
       titleMedium: TextStyle(
         color: OneDarkPro.white,
-        fontSize: 16,
-        height: 1.3,
+        fontSize: 14,
+        height: 1.35,
         fontWeight: FontWeight.w600,
         fontFamily: 'Segoe UI',
       ),
@@ -321,9 +326,10 @@ ThemeData buildNovadhTheme() {
       linearTrackColor: OneDarkPro.border,
     ),
     scrollbarTheme: ScrollbarThemeData(
-      // Auto-hide: aparece al hacer scroll o hover, no en reposo.
+      // Auto-hide: aparece al hacer scroll o hover, no en reposo. El thumb
+      // usa `fgDim`: `cardHover` daba 1.1–1.4:1 y no llegaba al 3:1 de P2.
       thumbVisibility: WidgetStateProperty.all(false),
-      thumbColor: WidgetStateProperty.all(OneDarkPro.cardHover),
+      thumbColor: WidgetStateProperty.all(OneDarkPro.fgDim),
       trackColor: WidgetStateProperty.all(Colors.transparent),
       radius: const Radius.circular(8),
       thickness: WidgetStateProperty.all(8),
