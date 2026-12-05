@@ -6,7 +6,8 @@ import '../config/app_config.dart';
 ///
 /// La app puede arrancar con un PATH desactualizado (instalaciones de winget
 /// posteriores al inicio de sesión), así que además del PATH se buscan los
-/// paquetes de winget y rutas comunes por ruta absoluta.
+/// binarios junto al ejecutable (instalador), los paquetes de winget y rutas
+/// comunes por ruta absoluta.
 class Binaries {
   static String? _ytDlpPath;
   static String? _ffmpegPath;
@@ -35,6 +36,14 @@ class Binaries {
     required String exe,
     required String wingetPrefix,
   }) async {
+    // 0) Junto al ejecutable: instalador con dependencias incluidas.
+    try {
+      final exeDir = File(Platform.resolvedExecutable).parent.path;
+      for (final c in <String>['$exeDir\\$exe', '$exeDir\\bin\\$exe']) {
+        if (await File(c).exists()) return c;
+      }
+    } catch (_) {}
+
     // 1) PATH del proceso (funciona si la sesión se abrió tras instalar).
     try {
       final w = await Process.run('where.exe', [command])

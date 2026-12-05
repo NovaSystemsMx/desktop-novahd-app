@@ -1,6 +1,6 @@
 # Reglas de UI — contrato para agentes
 
-Versión 2 · 2026-11-17 · actualizado 2026-12-05 · Nova Hub Downloader v0.9.2
+Versión 2 · 2026-11-17 · actualizado 2026-12-05 · NovaHub v0.9.2
 
 Base: convergencia de **Material 3 (40)**, **Carbon md (40)** y **Fluent
 large (40)**, sobre retícula de 4/8. Controles de 40, cuerpo 14, caption 12

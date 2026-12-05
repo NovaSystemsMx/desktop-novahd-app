@@ -1,4 +1,4 @@
-# AGENTS.md — Nova Hub Downloader
+# AGENTS.md — NovaHub
 
 App Flutter de escritorio (Windows). Un producto, dos vistas: **Spotify** y **Ajustes**.
 El contrato visual completo está en `docs/reglas-ui.md`; esto es el resumen ejecutable.

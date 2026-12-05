@@ -54,7 +54,7 @@ Future<WindowOptions> _windowOptions() async {
     size: Size(1200, 660),
     minimumSize: _minWindow,
     center: true,
-    title: 'Nova Hub Downloader',
+    title: 'NovaHub',
   );
   try {
     final display = await screenRetriever.getPrimaryDisplay();
@@ -79,7 +79,7 @@ Future<WindowOptions> _windowOptions() async {
       ),
       minimumSize: _minWindow,
       center: true,
-      title: 'Nova Hub Downloader',
+      title: 'NovaHub',
     );
   } catch (_) {
     return fallback;

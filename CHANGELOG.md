@@ -1,4 +1,4 @@
-# CHANGELOG - Nova Hub Downloader
+# CHANGELOG - NovaHub
 
 ## v0.9.2 — Contraste, escala tipográfica y contrato visual
 
@@ -22,6 +22,13 @@
   anillo de 2 px, con el mismo comportamiento que el de Spotify (N6).
 - `Buscar` ya no lleva un tooltip que repetía su label: el atajo `Enter`
   se anuncia en la semántica del botón (N7).
+- El instalador de Windows incluye `yt-dlp` y `ffmpeg`: la app los busca
+  junto al ejecutable (`bin\`) antes de PATH y winget, así funciona sin
+  instalar dependencias aparte.
+- Icono propio (flecha de descarga sobre el fondo One Dark) en el
+  ejecutable y el instalador; se retira el icono por defecto de Flutter.
+- La app pasa a llamarse **NovaHub** (antes «Nova Hub Downloader»); el
+  ejecutable declara `NovaSystemsMx` como compañía y copyright.
 
 ## v0.9.1 — Copy, mínimo de ventana y hovers
 
